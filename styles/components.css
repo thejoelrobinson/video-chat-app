@@ -1,0 +1,578 @@
+/* ============================================================================
+   NOTIFICATIONS - Toast notifications with Apple style and animations
+   ============================================================================ */
+.notification {
+  position: fixed;
+  bottom: var(--spacing-lg);
+  right: var(--spacing-lg);
+  background: var(--glass-bg-lighter);
+  backdrop-filter: blur(var(--blur-xl)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur-xl)) saturate(180%);
+  padding: 0.875rem var(--spacing-md);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    var(--shadow-elevated),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--glass-border);
+  max-width: 380px;
+  z-index: 200;
+  animation: notificationIn 0.45s var(--ease-out-expo);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+@keyframes notificationIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes notificationOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+.notification.hiding {
+  animation: notificationOut 0.3s var(--ease-out-expo) forwards;
+}
+
+.notification.success {
+  border-left: 3px solid var(--success);
+  background: linear-gradient(90deg, rgba(52, 199, 89, 0.1) 0%, var(--glass-bg-lighter) 25%);
+}
+
+.notification.error {
+  border-left: 3px solid var(--danger);
+  background: linear-gradient(90deg, rgba(255, 59, 48, 0.1) 0%, var(--glass-bg-lighter) 25%);
+}
+
+.notification.warning {
+  border-left: 3px solid var(--warning);
+  background: linear-gradient(90deg, rgba(255, 149, 0, 0.1) 0%, var(--glass-bg-lighter) 25%);
+}
+
+.notification.info {
+  border-left: 3px solid var(--primary);
+  background: linear-gradient(90deg, rgba(0, 122, 255, 0.1) 0%, var(--glass-bg-lighter) 25%);
+}
+
+/* ============================================================================
+   MODALS - Glassmorphism modal overlays with spring animations
+   ============================================================================ */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: modalOverlayIn 0.35s var(--ease-out-expo);
+}
+
+@keyframes modalOverlayIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(var(--blur-md));
+  }
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--glass-bg-lighter);
+  backdrop-filter: blur(var(--blur-xl));
+  -webkit-backdrop-filter: blur(var(--blur-xl));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-lg);
+  max-width: 720px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow:
+    var(--shadow-floating),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  animation: modalContentIn 0.4s var(--ease-out-expo);
+}
+
+@keyframes modalContentIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 0.875rem;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.3125rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.02em;
+}
+
+.modal-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.video-player-wrapper {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--dark);
+  box-shadow: var(--shadow-md);
+}
+
+.video-player-wrapper video {
+  width: 100%;
+  max-height: 60vh;
+  display: block;
+  object-fit: contain;  /* Show full video without cropping */
+}
+
+.playback-info {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background: var(--gray-1);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-3);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+}
+
+.btn-close {
+  background: var(--gray-1);
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast) var(--ease-out-expo);
+}
+
+.btn-close:hover {
+  background: var(--gray-2);
+  color: var(--text-primary);
+  transform: scale(1.05);
+}
+
+.btn-close:active {
+  transform: scale(0.95);
+}
+
+.btn-close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ============================================================================
+   HOST RECORDING CONTROLS - Professional panel styling
+   ============================================================================ */
+.host-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: var(--gray-1);
+  border-bottom: 1px solid var(--gray-3);
+  flex-wrap: wrap;
+  animation: slideUp var(--transition-base);
+}
+
+.host-panel .btn {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+}
+
+.guest-count {
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: white;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-3);
+  font-size: 0.95rem;
+  margin-left: auto;
+}
+
+/* ============================================================================
+   RECORDING STATS PANEL - Live stats display
+   ============================================================================ */
+.recording-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background: rgba(0, 122, 255, 0.08);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-md);
+  margin: var(--spacing-sm) 0;
+  animation: slideUp var(--transition-base);
+}
+
+.recording-stats.hidden {
+  display: none;
+}
+
+.stats-content {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.stat-item {
+  display: flex;
+  gap: var(--spacing-xs);
+  align-items: baseline;
+  flex-shrink: 0;
+}
+
+.stat-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.stat-value {
+  color: var(--primary);
+  font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================================
+   RECORDING VIEWER - Session list display with polish
+   ============================================================================ */
+.recording-viewer {
+  margin: var(--spacing-lg) 0;
+  padding: 1.25rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-lg));
+  -webkit-backdrop-filter: blur(var(--blur-lg));
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  animation: viewerIn 0.5s var(--ease-out-expo);
+}
+
+@keyframes viewerIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recording-viewer.hidden {
+  display: none;
+}
+
+.recording-viewer h3 {
+  margin-top: 0;
+  margin-bottom: var(--spacing-md);
+  color: var(--text-primary);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.01em;
+}
+
+.recordings-list {
+  margin: var(--spacing-md) 0;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding-right: var(--spacing-xs);
+}
+
+/* Custom scrollbar for recordings list */
+.recordings-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.recordings-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.recordings-list::-webkit-scrollbar-thumb {
+  background: var(--gray-4);
+  border-radius: 3px;
+}
+
+.recordings-list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+.recording-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.875rem var(--spacing-md);
+  background: white;
+  border: 1px solid var(--gray-2);
+  border-radius: var(--radius-lg);
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.recording-item:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: rgba(0, 122, 255, 0.3);
+  background: rgba(0, 122, 255, 0.02);
+  transform: translateY(-1px);
+}
+
+.recording-item:focus-within {
+  box-shadow: var(--focus-ring);
+}
+
+.recording-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recording-item-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recording-item-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.source-tag {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.source-tag.local {
+  background: rgba(52, 199, 89, 0.12);
+  color: var(--success);
+}
+
+.source-tag.remote {
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--primary);
+}
+
+.recording-item.recording-remote {
+  border-left: 3px solid var(--primary);
+}
+
+.recording-item-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  flex-shrink: 0;
+  margin-left: var(--spacing-md);
+}
+
+.btn-small {
+  padding: 0.4375rem 0.75rem;
+  font-size: 0.8125rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast) var(--ease-out-expo);
+}
+
+.btn-small:hover {
+  transform: translateY(-1px);
+}
+
+.btn-small:active {
+  transform: scale(0.97);
+}
+
+/* Dark mode recording items */
+@media (prefers-color-scheme: dark) {
+  .recording-item {
+    background: var(--gray-2);
+    border-color: var(--gray-3);
+  }
+
+  .recording-item:hover {
+    background: var(--gray-3);
+    border-color: rgba(10, 132, 255, 0.3);
+  }
+
+  .notification {
+    background: rgba(44, 44, 46, 0.95);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .notification.success {
+    background: linear-gradient(90deg, rgba(52, 199, 89, 0.15) 0%, rgba(44, 44, 46, 0.95) 25%);
+  }
+
+  .notification.error {
+    background: linear-gradient(90deg, rgba(255, 59, 48, 0.15) 0%, rgba(44, 44, 46, 0.95) 25%);
+  }
+
+  .notification.warning {
+    background: linear-gradient(90deg, rgba(255, 149, 0, 0.15) 0%, rgba(44, 44, 46, 0.95) 25%);
+  }
+
+  .modal-content {
+    background: rgba(44, 44, 46, 0.96);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .modal-header {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .modal-actions {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .recording-viewer {
+    background: rgba(44, 44, 46, 0.85);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ============================================================================
+   INVITE BOX - QR code and invite info display
+   ============================================================================ */
+.invite-box {
+  background: var(--gray-1);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-lg);
+  margin: var(--spacing-md) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  border: 1px solid var(--gray-3);
+}
+
+.invite-box code {
+  font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+  flex: 1;
+  word-break: break-all;
+  color: var(--text-primary);
+  background: white;
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+#qr-code-container {
+  display: flex;
+  justify-content: center;
+  margin: var(--spacing-lg) 0;
+  min-height: 200px;
+  padding: var(--spacing-sm);
+  background: white;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-3);
+}
+
+/* ============================================================================
+   VIDEO PLAYER & MEDIA - Media display styling
+   ============================================================================ */
+video {
+  border-radius: var(--radius-lg);
+  background: var(--dark);
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================================================
+   ACTION BUTTON LAYOUTS - Consistent button groupings
+   ============================================================================ */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+
+.action-buttons .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 400px) {
+  .action-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .action-buttons .btn {
+    width: auto;
+    min-width: 160px;
+  }
+}

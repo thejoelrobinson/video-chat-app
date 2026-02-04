@@ -1,0 +1,32 @@
+{
+  "name": "video-chat-p2p",
+  "version": "1.0.0",
+  "description": "Serverless peer-to-peer video conferencing app with 4K recording and P2P file transfer",
+  "main": "src/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration"
+  },
+  "keywords": [
+    "webrtc",
+    "video-conference",
+    "peer-to-peer",
+    "4k-recording",
+    "peerjs"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "peerjs": "^1.5.4",
+    "idb": "^7.1.1"
+  },
+  "devDependencies": {
+    "vite": "^5.0.8",
+    "vitest": "^1.1.0"
+  }
+}

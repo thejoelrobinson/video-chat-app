@@ -1,0 +1,789 @@
+/*
+  🍎 Apple Design System - Unified
+  Clean, modern, minimalist UI with glassmorphism, Apple typography, and refined interactions
+*/
+
+/* ============================================================================
+   DESIGN TOKENS - Apple's Visual Language (Enhanced)
+   ============================================================================ */
+:root {
+  /* Colors - Apple's official palette */
+  --primary: #007AFF;
+  --primary-light: #4DA3FF;
+  --primary-dark: #0066CC;
+  --secondary: #5AC8FA;
+  --success: #34C759;
+  --success-light: #4CD964;
+  --danger: #FF3B30;
+  --danger-light: #FF6961;
+  --warning: #FF9500;
+  --warning-light: #FFAA33;
+
+  /* Semantic Colors */
+  --dark: #1C1C1E;
+  --light: #F2F2F7;
+  --gray-1: #F5F5F7;
+  --gray-2: #EBEBF0;
+  --gray-3: #E0E0E5;
+  --gray-4: #C7C7CC;
+  --gray-5: #AEAEB2;
+
+  /* Semantic Opacity Levels */
+  --opacity-subtle: 0.04;
+  --opacity-light: 0.08;
+  --opacity-medium: 0.16;
+  --opacity-heavy: 0.24;
+
+  /* Glass Effects - Frosted Glass (Glassmorphism) */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-lighter: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* Text Colors */
+  --text-primary: #000;
+  --text-secondary: #86868B;
+  --text-tertiary: #AEAEB2;
+  --text-light: #C7C7CC;
+
+  /* Shadows - Layered depth (Apple style multi-layer) */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm:
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 4px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md:
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 8px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg:
+    0 4px 8px rgba(0, 0, 0, 0.04),
+    0 16px 32px rgba(0, 0, 0, 0.12);
+  --shadow-xl:
+    0 8px 16px rgba(0, 0, 0, 0.06),
+    0 24px 48px rgba(0, 0, 0, 0.16);
+  --shadow-elevated:
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 8px 16px rgba(0, 0, 0, 0.08),
+    0 16px 32px rgba(0, 0, 0, 0.08);
+  --shadow-floating:
+    0 4px 8px rgba(0, 0, 0, 0.08),
+    0 16px 32px rgba(0, 0, 0, 0.12),
+    0 32px 64px rgba(0, 0, 0, 0.12);
+
+  /* Spacing - Apple's 8px base unit system */
+  --spacing-2xs: 0.25rem;  /* 4px */
+  --spacing-xs: 0.5rem;    /* 8px */
+  --spacing-sm: 1rem;      /* 16px */
+  --spacing-md: 1.5rem;    /* 24px */
+  --spacing-lg: 2rem;      /* 32px */
+  --spacing-xl: 2.5rem;    /* 40px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+
+  /* Border Radius - Rounded, modern Apple look */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Blur Levels */
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 24px;
+  --blur-xl: 40px;
+
+  /* Transitions - Apple's easing functions */
+  --transition-instant: 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slower: 600ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Spring animations - iOS-style bounce */
+  --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-snappy: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+
+  /* More refined spring curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 4px rgba(0, 122, 255, 0.25);
+  --focus-ring-inset: inset 0 0 0 2px var(--primary);
+}
+
+/* ============================================================================
+   DARK MODE - Seamless Apple dark theme with vibrancy
+   ============================================================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --light: #1C1C1E;
+    --dark: #F2F2F7;
+    --gray-1: #2C2C2E;
+    --gray-2: #3A3A3C;
+    --gray-3: #48484A;
+    --gray-4: #636366;
+    --gray-5: #8E8E93;
+
+    /* Enhanced glass effects for dark mode */
+    --glass-bg: rgba(44, 44, 46, 0.78);
+    --glass-bg-lighter: rgba(58, 58, 60, 0.9);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.3),
+      0 16px 48px rgba(0, 0, 0, 0.3);
+
+    --text-primary: #F5F5F7;
+    --text-secondary: #A1A1A6;
+    --text-tertiary: #8E8E93;
+    --text-light: #636366;
+
+    /* Dark mode shadows - lighter to remain visible */
+    --shadow-sm:
+      0 1px 3px rgba(0, 0, 0, 0.2),
+      0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-md:
+      0 2px 4px rgba(0, 0, 0, 0.2),
+      0 8px 16px rgba(0, 0, 0, 0.2);
+    --shadow-lg:
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      0 16px 32px rgba(0, 0, 0, 0.25);
+    --shadow-elevated:
+      0 2px 4px rgba(0, 0, 0, 0.2),
+      0 8px 16px rgba(0, 0, 0, 0.2),
+      0 16px 32px rgba(0, 0, 0, 0.15);
+
+    /* Dark mode focus ring */
+    --focus-ring: 0 0 0 4px rgba(10, 132, 255, 0.4);
+  }
+
+  body {
+    background: linear-gradient(135deg, #000 0%, #1C1C1E 100%);
+  }
+
+  /* Dark mode vibrancy for buttons */
+  .btn-lg {
+    background: rgba(58, 58, 60, 0.6);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-lg:hover {
+    background: rgba(72, 72, 74, 0.8);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Dark mode secondary buttons */
+  .btn-secondary {
+    background: var(--gray-2);
+    border-color: var(--gray-3);
+    color: var(--text-primary);
+  }
+
+  .btn-secondary:hover {
+    background: var(--gray-3);
+  }
+
+  /* Dark mode inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    background: var(--gray-2);
+    border-color: var(--gray-3);
+  }
+
+  input[type="text"]:hover,
+  input[type="email"]:hover,
+  input[type="password"]:hover {
+    background: var(--gray-3);
+    border-color: var(--gray-4);
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus {
+    background: var(--gray-2);
+  }
+
+  /* Dark mode modals */
+  .modal-content {
+    background: rgba(44, 44, 46, 0.9);
+  }
+
+  .modal-header {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .modal-actions {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+
+  /* Dark mode close button */
+  .btn-close {
+    background: var(--gray-3);
+  }
+
+  .btn-close:hover {
+    background: var(--gray-4);
+  }
+}
+
+/* ============================================================================
+   RESET & BASE STYLES
+   ============================================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, var(--gray-1) 0%, var(--light) 100%);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* ============================================================================
+   TYPOGRAPHY - Apple's refined hierarchy with tighter tracking
+   ============================================================================ */
+h1 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  margin-bottom: var(--spacing-md);
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: var(--spacing-sm);
+  font-feature-settings: 'kern' 1;
+}
+
+h3 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: var(--spacing-xs);
+}
+
+h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin-bottom: var(--spacing-xs);
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  font-feature-settings: 'kern' 1;
+}
+
+small {
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+  letter-spacing: 0.01em;
+}
+
+/* Refined label styling */
+.label-uppercase {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+/* ============================================================================
+   BUTTONS - Apple's signature interaction style with micro-interactions
+   ============================================================================ */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Ripple effect container */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0);
+  transition: transform 0.5s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.btn:active::after {
+  opacity: 1;
+  transform: scale(2.5);
+  transition: transform 0s, opacity 0s;
+}
+
+.btn:active {
+  transform: scale(0.96);
+  transition: transform 0.1s var(--spring-snappy);
+}
+
+/* Focus states - Apple style */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #0A84FF 0%, #007AFF 100%);
+  color: white;
+  box-shadow:
+    var(--shadow-sm),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #0077ED 0%, #0066CC 100%);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px) scale(1.01);
+}
+
+.btn-secondary {
+  background: var(--gray-1);
+  color: var(--text-primary);
+  border: 1px solid var(--gray-3);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover {
+  background: var(--gray-2);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.btn-success {
+  background: linear-gradient(180deg, #30D158 0%, #34C759 100%);
+  color: white;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: linear-gradient(180deg, #28C84E 0%, #30B545 100%);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: linear-gradient(180deg, #FF453A 0%, #FF3B30 100%);
+  color: white;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FF2D20 0%, #FF1C0C 100%);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+  filter: saturate(0.7);
+}
+
+.btn-lg {
+  padding: 1.875rem 2.25rem;
+  flex-direction: column;
+  min-width: 190px;
+  border-radius: var(--radius-2xl);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-lg));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-elevated);
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.btn-lg:hover {
+  background: var(--glass-bg-lighter);
+  box-shadow: var(--shadow-floating);
+  transform: translateY(-4px) scale(1.015);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-lg:active {
+  transform: translateY(-1px) scale(0.98);
+  transition: transform 0.1s var(--spring-snappy);
+}
+
+.btn-lg:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-elevated), var(--focus-ring);
+}
+
+.btn-lg span:nth-child(2) {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: var(--spacing-xs);
+  letter-spacing: -0.01em;
+}
+
+.btn-lg small {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: 0.375rem;
+  max-width: 185px;
+  line-height: 1.45;
+}
+
+/* ============================================================================
+   GLASSMORPHISM - Enhanced frosted glass effects
+   ============================================================================ */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-lg)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    var(--shadow-elevated),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Subtle inner glow for depth */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.05) 30%,
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Glass hover enhancement */
+.glass-interactive {
+  transition: all var(--transition-base) var(--ease-out-expo);
+}
+
+.glass-interactive:hover {
+  background: var(--glass-bg-lighter);
+  box-shadow: var(--shadow-floating);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ============================================================================
+   ACCESSIBILITY - Focus states and screen reader support
+   ============================================================================ */
+
+/* Global focus styles */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-md);
+  z-index: 9999;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: var(--spacing-sm);
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(0, 0, 0, 0.3);
+  }
+
+  .btn {
+    border: 2px solid currentColor;
+  }
+
+  .btn-control {
+    border-width: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    border-width: 2px;
+  }
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+.hidden { display: none !important; }
+
+.text-center { text-align: center; }
+.text-muted { color: var(--text-secondary); }
+
+/* Visually hidden but accessible */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ============================================================================
+   ANIMATIONS - Apple-style smooth, refined motion
+   ============================================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes springIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 59, 48, 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Animation utility classes */
+.fade-in { animation: fadeIn var(--transition-base) var(--spring-smooth); }
+.slide-up { animation: slideUp 0.4s var(--ease-out-expo); }
+.slide-down { animation: slideDown 0.4s var(--ease-out-expo); }
+.scale-in { animation: scaleIn 0.3s var(--ease-out-back); }
+.spring-in { animation: springIn 0.5s var(--spring-bounce); }
+.bounce-in { animation: bounceIn 0.6s var(--spring-bounce); }
+
+/* Stagger animation delays */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* Micro-interaction: Subtle lift on hover */
+.lift-on-hover {
+  transition: transform var(--transition-fast) var(--ease-out-expo),
+              box-shadow var(--transition-fast) var(--ease-out-expo);
+}
+
+.lift-on-hover:hover {
+  transform: translateY(-2px);
+}
+
+/* Micro-interaction: Scale feedback */
+.scale-feedback {
+  transition: transform var(--transition-instant);
+}
+
+.scale-feedback:hover {
+  transform: scale(1.02);
+}
+
+.scale-feedback:active {
+  transform: scale(0.97);
+}
+
+/* Shimmer effect for loading states */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

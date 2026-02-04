@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2P Video Conference</title>
+  <!-- Apple Design System: Base tokens, typography, animations -->
+  <link rel="stylesheet" href="/styles/apple-design.css">
+  <!-- Main screens and layout styling -->
+  <link rel="stylesheet" href="/styles/main.css">
+  <!-- Component styling: modals, notifications, panels -->
+  <link rel="stylesheet" href="/styles/components.css">
+  <!-- Video conference specific styling -->
+  <link rel="stylesheet" href="/styles/video-grid.css">
+  <!-- Icons styling -->
+  <link rel="stylesheet" href="/styles/icons.css">
+  <!-- Home screen styling -->
+  <link rel="stylesheet" href="/styles/home.css">
+  <!-- Chat panel styling -->
+  <link rel="stylesheet" href="/styles/chat.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Role Selection Screen -->
+    <div id="role-select" class="screen home-screen">
+      <div class="home-background" aria-hidden="true">
+        <div class="gradient-orb gradient-orb-1"></div>
+        <div class="gradient-orb gradient-orb-2"></div>
+        <div class="gradient-orb gradient-orb-3"></div>
+      </div>
+
+      <div class="home-container">
+        <!-- App Logo -->
+        <div class="app-logo" aria-hidden="true">
+          <div class="logo-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="8" width="28" height="22" rx="4" fill="url(#logo-gradient)" />
+              <path d="M38 16L44 20L44 28L38 32L38 16Z" fill="url(#logo-gradient)" />
+              <circle cx="14" cy="19" r="3" fill="white" opacity="0.9"/>
+              <circle cx="22" cy="19" r="3" fill="white" opacity="0.9"/>
+              <defs>
+                <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#007AFF"/>
+                  <stop offset="100%" style="stop-color:#5856D6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Hero Text -->
+        <div class="hero-content">
+          <h1 class="hero-title">Video Conference</h1>
+          <p class="hero-subtitle">Secure peer-to-peer video calls with seamless recording</p>
+        </div>
+
+        <!-- Name Input -->
+        <div class="name-input-section">
+          <div class="form-group">
+            <label for="user-name-input">Your Name</label>
+            <div class="input-wrapper">
+              <input type="text" id="user-name-input" placeholder="Enter your name" maxlength="30" autocomplete="name" spellcheck="false">
+            </div>
+          </div>
+        </div>
+
+        <!-- Role Selection Cards -->
+        <div class="role-cards">
+          <button id="host-btn" class="role-card" aria-label="Host a video conference">
+            <div class="role-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="role-card-content">
+              <span class="role-card-title">Host a Call</span>
+              <span class="role-card-desc">Create a room and invite others to join</span>
+            </div>
+            <div class="role-card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </div>
+          </button>
+
+          <button id="guest-btn" class="role-card" aria-label="Join as guest">
+            <div class="role-card-icon role-card-icon-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                <polyline points="10 17 15 12 10 7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+              </svg>
+            </div>
+            <div class="role-card-content">
+              <span class="role-card-title">Join a Call</span>
+              <span class="role-card-desc">Enter a room ID to connect with others</span>
+            </div>
+            <div class="role-card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </div>
+          </button>
+        </div>
+
+        <!-- Features -->
+        <div class="home-features">
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>End-to-End Encrypted</span>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span>Real-time Recording</span>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>Up to 6 Participants</span>
+          </div>
+        </div>
+
+        <!-- View Recordings Link -->
+        <button id="home-recordings-btn" class="recordings-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+            <line x1="7" y1="2" x2="7" y2="22"/>
+            <line x1="17" y1="2" x2="17" y2="22"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+          </svg>
+          <span>View Past Recordings</span>
+          <span id="recordings-badge" class="recordings-badge hidden">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Guest Join Screen -->
+    <div id="guest-join" class="screen home-screen hidden">
+      <div class="home-background" aria-hidden="true">
+        <div class="gradient-orb gradient-orb-1"></div>
+        <div class="gradient-orb gradient-orb-2"></div>
+      </div>
+
+      <div class="home-container join-container">
+        <button id="back-to-role-btn" class="btn-back" aria-label="Go back to role selection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Back</span>
+        </button>
+
+        <!-- Join Icon -->
+        <div class="join-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </div>
+
+        <div class="hero-content">
+          <h1 class="hero-title">Join a Call</h1>
+          <p class="hero-subtitle">Enter the room ID shared by your host</p>
+        </div>
+
+        <div class="join-form">
+          <div class="form-group">
+            <label for="guest-name-input">Your Name</label>
+            <div class="input-wrapper">
+              <input type="text" id="guest-name-input" placeholder="Enter your name" maxlength="30" autocomplete="name" spellcheck="false">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="room-id-input">Room ID</label>
+            <div class="input-wrapper">
+              <input type="text" id="room-id-input" placeholder="e.g. abc123-def456" maxlength="36" aria-describedby="room-id-hint" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+
+          <button id="join-room-btn" class="btn btn-primary btn-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>
+            </svg>
+            Join Room
+          </button>
+
+          <p id="room-id-hint" class="hint-text">The host will share a unique room ID with you</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video Conference Screen -->
+    <div id="video-conference" class="screen video-conference hidden">
+      <div class="header">
+        <div class="header-left">
+          <h2 id="room-title">Video Conference</h2>
+          <div class="status-bar">
+            <span id="connection-status" class="status-indicator connecting">
+              <span class="dot"></span>
+              Connecting...
+            </span>
+            <span id="recording-status" class="status-indicator recording hidden">
+              <span class="dot pulse"></span>
+              Recording
+            </span>
+          </div>
+        </div>
+
+        <!-- Room Share Section (Host only) -->
+        <div id="room-share" class="room-share hidden">
+          <div class="room-code-box">
+            <span class="room-code-label">Room ID</span>
+            <code id="room-code-display" class="room-code"></code>
+            <button id="copy-room-btn" class="btn-copy" aria-label="Copy room ID">
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <svg class="icon-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span class="copy-text">Copy</span>
+            </button>
+          </div>
+          <div class="room-link-box">
+            <span class="room-code-label">Invite Link</span>
+            <code id="room-link-display" class="room-link" aria-label="Shareable room invite link"></code>
+            <button id="copy-link-btn" class="btn-copy btn-copy-link" aria-label="Copy invite link">
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              <svg class="icon-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span class="copy-text">Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar (Host only) -->
+      <aside id="sidebar" class="sidebar host-only hidden" aria-label="Guest management">
+        <!-- Sidebar Toggle Button -->
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="true">
+          <svg class="icon-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          <svg class="icon-expand hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+
+        <!-- Sidebar Content -->
+        <div class="sidebar-content">
+          <!-- Guest Count Header -->
+          <div class="sidebar-header">
+            <div class="sidebar-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span>Guests</span>
+            </div>
+            <span id="guest-count-badge" class="sidebar-badge">0</span>
+          </div>
+
+          <!-- Guest List -->
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Connected</div>
+            <div id="sidebar-guest-list" class="sidebar-guest-list">
+              <div class="sidebar-empty">No guests connected</div>
+            </div>
+          </div>
+
+          <!-- Upload Progress Section -->
+          <div id="sidebar-uploads-section" class="sidebar-section hidden">
+            <div class="sidebar-section-title">Upload Progress</div>
+            <div id="sidebar-upload-list" class="sidebar-upload-list">
+              <!-- Upload items added dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsed State (shows only when collapsed) -->
+        <div class="sidebar-collapsed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span id="guest-count-collapsed" class="sidebar-collapsed-count">0</span>
+        </div>
+      </aside>
+
+      <!-- Chat Panel (Right Sidebar) -->
+      <aside id="chat-panel" class="chat-panel hidden" aria-label="Chat">
+        <div class="chat-header">
+          <div class="chat-header-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Chat</span>
+          </div>
+          <button id="chat-close-btn" class="chat-close-btn" aria-label="Close chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+          <div class="chat-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <p>No messages yet</p>
+            <span>Start the conversation!</span>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <button id="chat-attach-btn" class="chat-attach-btn" aria-label="Attach file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+            </svg>
+          </button>
+          <input type="text" id="chat-input" class="chat-input" placeholder="Type a message..." maxlength="1000" autocomplete="off">
+          <button id="chat-send-btn" class="chat-send-btn" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+          <input type="file" id="chat-file-input" class="hidden" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.txt">
+        </div>
+      </aside>
+
+      <!-- Recording Stats Panel -->
+      <div id="recording-stats" class="recording-stats hidden">
+        <div class="stats-content">
+          <span class="stat-item">
+            <span class="stat-label">Chunks:</span>
+            <span id="chunk-count" class="stat-value">0</span>
+          </span>
+          <span class="stat-item">
+            <span class="stat-label">Size:</span>
+            <span id="recording-size-display" class="stat-value">0 B</span>
+          </span>
+          <span class="stat-item">
+            <span class="stat-label">Duration:</span>
+            <span id="recording-duration" class="stat-value">0s</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Guest Upload Progress (shown on guest when uploading to host) -->
+      <div id="upload-progress-panel" class="upload-progress-panel hidden">
+        <div class="upload-progress-content">
+          <div class="upload-progress-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Uploading Recording to Host</span>
+          </div>
+          <div class="upload-progress-bar">
+            <div id="upload-progress-fill" class="upload-progress-fill"></div>
+          </div>
+          <div class="upload-progress-stats">
+            <span id="upload-chunks-sent">0/0 chunks</span>
+            <span id="upload-bytes-sent">0 MB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Host Receive Progress (shown on host when receiving from guests) -->
+      <div id="receive-progress-panel" class="receive-progress-panel hidden">
+        <div class="receive-progress-content">
+          <div class="receive-progress-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="receive-icon">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Receiving Guest Recordings</span>
+          </div>
+          <div id="receive-progress-guests" class="receive-progress-guests">
+            <!-- Guest progress items will be added here dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="video-container">
+        <div id="video-grid" class="video-grid">
+          <!-- Local and remote video tiles injected here -->
+        </div>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Call controls">
+        <!-- Microphone with dropdown -->
+        <div class="control-with-menu">
+          <button id="mute-audio-btn" class="btn btn-control" aria-label="Mute microphone" aria-pressed="false">
+            <span class="icon icon-mic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </span>
+            <span class="icon icon-mic-off hidden" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="1" y1="1" x2="23" y2="23"/>
+                <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/>
+                <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </span>
+          </button>
+          <button id="mic-menu-btn" class="btn-menu-toggle" aria-label="Select microphone" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 15 12 9 18 15"/>
+            </svg>
+          </button>
+          <div id="mic-menu" class="device-menu hidden" role="menu">
+            <div class="device-menu-header">Select Microphone</div>
+            <div id="mic-menu-list" class="device-menu-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Camera with dropdown -->
+        <div class="control-with-menu">
+          <button id="mute-video-btn" class="btn btn-control" aria-label="Turn off camera" aria-pressed="false">
+            <span class="icon icon-video" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+            </span>
+            <span class="icon icon-video-off hidden" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </span>
+          </button>
+          <button id="camera-menu-btn" class="btn-menu-toggle" aria-label="Select camera" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 15 12 9 18 15"/>
+            </svg>
+          </button>
+          <div id="camera-menu" class="device-menu hidden" role="menu">
+            <div class="device-menu-header">Select Camera</div>
+            <div id="camera-menu-list" class="device-menu-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Speaker with dropdown -->
+        <div class="control-with-menu">
+          <button id="mute-speaker-btn" class="btn btn-control" aria-label="Mute speaker" aria-pressed="false">
+            <span class="icon icon-speaker" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              </svg>
+            </span>
+            <span class="icon icon-speaker-off hidden" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+            </span>
+          </button>
+          <button id="speaker-menu-btn" class="btn-menu-toggle" aria-label="Select speaker" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 15 12 9 18 15"/>
+            </svg>
+          </button>
+          <div id="speaker-menu" class="device-menu hidden" role="menu">
+            <div class="device-menu-header">Select Speaker</div>
+            <div id="speaker-menu-list" class="device-menu-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+        <button id="screen-share-btn" class="btn btn-control" aria-label="Share screen" aria-pressed="false">
+          <span class="icon icon-screen" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </span>
+          <span class="icon icon-screen-off hidden" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+              <line x1="2" y1="2" x2="22" y2="22"/>
+            </svg>
+          </span>
+        </button>
+        <button id="chat-toggle-btn" class="btn btn-control" aria-label="Open chat" aria-pressed="false">
+          <span class="icon icon-chat" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </span>
+          <span id="chat-unread-badge" class="chat-unread-badge hidden">0</span>
+        </button>
+        <button id="record-btn" class="btn btn-control btn-record host-only hidden" aria-label="Start recording" aria-pressed="false">
+          <span class="icon icon-record" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="4" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="icon icon-record-stop hidden" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <rect x="9" y="9" width="6" height="6" fill="currentColor"/>
+            </svg>
+          </span>
+        </button>
+        <button id="end-call-btn" class="btn btn-control btn-danger" aria-label="End call">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>
+              <line x1="23" y1="1" x2="1" y2="23"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Call End / Recordings Screen -->
+    <div id="call-ended" class="screen home-screen hidden">
+      <div class="home-background" aria-hidden="true">
+        <div class="gradient-orb gradient-orb-1"></div>
+        <div class="gradient-orb gradient-orb-2"></div>
+      </div>
+
+      <div class="home-container recordings-container">
+        <button id="back-to-home-btn" class="btn-back" aria-label="Go back to home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <div id="call-ended-header">
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h1 id="recordings-title">Call Ended</h1>
+          <p id="recordings-subtitle">Your recording has been saved.</p>
+          <p id="recording-info" class="text-muted"></p>
+        </div>
+
+        <!-- Recording Viewer - Always visible on this screen -->
+        <div id="recording-viewer" class="recording-viewer">
+          <div class="recording-viewer-header">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="section-icon">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/>
+                <line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+              Your Recordings
+            </h3>
+            <button id="clear-all-btn" class="btn btn-danger btn-small" aria-label="Clear all recordings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              Clear All
+            </button>
+          </div>
+          <div id="recordings-list" class="recordings-list" role="list">
+            <!-- Recordings will be loaded here -->
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="new-call-btn" class="btn btn-primary btn-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+              <path d="M23 7l-7 5 7 5V7z"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+            Start New Call
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recording Playback Modal -->
+    <div id="playback-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="playback-title">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="playback-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="section-icon">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            Recording Playback
+          </h2>
+          <button id="close-modal-btn" class="btn-close" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="video-player-wrapper">
+          <video id="playback-video" controls></video>
+        </div>
+        <div id="playback-info" class="playback-info"></div>
+        <div class="modal-actions">
+          <button id="playback-download-btn" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download
+          </button>
+          <button id="playback-delete-btn" class="btn btn-danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+            Delete
+          </button>
+          <button id="playback-close-btn" class="btn btn-secondary">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Screen -->
+    <div id="error-screen" class="screen hidden" role="alert">
+      <div class="container">
+        <div class="error-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <h1>Something went wrong</h1>
+        <p id="error-message"></p>
+        <button id="error-retry-btn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Go Back
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading spinner -->
+  <div id="loading-spinner" class="spinner hidden" role="status" aria-label="Loading">
+    <div class="spinner-content">
+      <div class="spinner-ring"></div>
+      <span class="spinner-text">Loading...</span>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
